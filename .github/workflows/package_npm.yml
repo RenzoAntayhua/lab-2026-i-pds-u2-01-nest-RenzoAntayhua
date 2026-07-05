@@ -1,0 +1,19 @@
+name: Package NPM
+on:
+  push:
+    branches: [ main ]
+jobs:
+  pack-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+      - name: Run Tests
+        run: cd bank && npm ci && npm run test:cov
+      - name: Publish NPM
+        run: echo "npm publish"
